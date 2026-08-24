@@ -29,7 +29,7 @@ img, svg { max-width: 100%; }
 .brand-logo-wrap { padding: 4px; overflow: hidden; }
 .brand-logo-img { width: 100%; height: 100%; object-fit: contain; }
 .brand-logo-only { display: flex; align-items: center; flex: none; height: 56px; overflow: visible; }
-.brand-logo-only .brand-logo-img { height: 273%; width: auto; max-width: 130px; object-fit: contain; display: block; }
+.brand-logo-only .brand-logo-img { height: 273%; width: auto; max-width: 140px; object-fit: contain; display: block; }
 .brand strong { display: block; color: #146d66; font-size: 18px; line-height: 1.1; }
 .brand span:not(.brand-icon) { display: block; color: #64758b; font-size: 12px; line-height: 1.25; }
 .header-actions { display: flex; align-items: center; gap: 10px; }

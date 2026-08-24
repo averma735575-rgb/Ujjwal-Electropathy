@@ -145,4 +145,4 @@ After adding a product with an image from the Admin Panel:
 - Restrict `CLIENT_URL`/CORS to your real frontend domain.
 - Serve everything over HTTPS.
 - Replace placeholder clinic details, phone numbers, address, doctors,
-  services and products with verified content before going live..
+  services and products with verified content before going live.
