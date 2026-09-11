@@ -792,7 +792,7 @@ function Appointment() {
           <Select label="Gender" value={form.gender} onChange={(value) => setForm({ ...form, gender: value })} options={[{ value: "Male", label: "Male" }, { value: "Female", label: "Female" }, { value: "Other", label: "Other" }]} />
           <Select label="Doctor" value={form.doctor} onChange={(value) => setForm({ ...form, doctor: value })} options={doctors.map((doctor) => ({ value: doctor._id, label: doctor.name }))} />
           <Select label="Service" value={form.service} onChange={(value) => setForm({ ...form, service: value })} options={services.map((service) => ({ value: service._id, label: service.name }))} />
-          <Field label="Preferred Date" type="date" value={form.appointmentDate} onChange={(value) => setForm({ ...form, appointmentDate: value })} required />
+          <Field label="Preferred Date" type="date" value={form.appointmentDate} onChange={(value) => setForm({ ...form, appointmentDate: value })} required min={new Date().toISOString().split('T')[0]} />
           <Field label="Preferred Time" type="time" value={form.appointmentTime} onChange={(value) => setForm({ ...form, appointmentTime: value })} required />
           <label className="field full">
             <span>Message</span>
@@ -860,11 +860,11 @@ function Contact() {
   );
 }
 
-function Field({ label, value, onChange, type = "text", required = false }) {
+function Field({ label, value, onChange, type = "text", required = false, min = undefined }) {
   return (
     <label className="field">
       <span>{label}{required ? " *" : ""}</span>
-      <input required={required} type={type} value={value} onChange={(e) => onChange(e.target.value)} />
+      <input required={required} type={type} value={value} onChange={(e) => onChange(e.target.value)} min={min} />
     </label>
   );
 }
