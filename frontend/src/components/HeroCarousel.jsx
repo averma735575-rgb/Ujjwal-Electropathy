@@ -98,7 +98,7 @@ export default function HeroCarousel({ slides, children }) {
               src={current.image}
               alt={`${current.title || ""} ${current.highlight || ""}`.trim() || "Ujjwal Electropathy"}
               loading={index === 0 ? "eager" : "lazy"}
-              fetchpriority={index === 0 ? "high" : "auto"}
+              fetchPriority={index === 0 ? "high" : "auto"}
               decoding="async"
             />
             {(current.badge || current.title || current.description) && (
