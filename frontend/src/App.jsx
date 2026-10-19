@@ -49,11 +49,10 @@ const sampleServices = [
 ];
 
 const sampleDoctors = [
-  { _id: "d1", name: "Dr. Asha Verma", qualification: "BEMS", specialization: "Electropathy Consultation", experience: "10+ years" },
-  { _id: "d2", name: "Dr. Neeraj Kumar", qualification: "BEMS", specialization: "Wellness & Follow-up Care", experience: "8+ years" },
-  { _id: "d3", name: "Dr. Kavita Singh", qualification: "BEMS", specialization: "Lifestyle Wellness Guidance", experience: "7+ years" },
-  { _id: "d4", name: "Dr. Mohit Sharma", qualification: "BEMS", specialization: "Family Wellness Support", experience: "6+ years" },
-  { _id: "d5", name: "Dr. Priya Mehta", qualification: "BEMS", specialization: "Preventive Wellness Consultation", experience: "5+ years" }
+  { _id: "d1", name: "Dr. Salil Goel", qualification: "BEMS", specialization: "Electropathy Consultation", experience: "10+ years" },
+  { _id: "d2", name: "Dr. Meera Sharma", qualification: "BEMS", specialization: "Wellness & Follow-up Care", experience: "8+ years" },
+  { _id: "d3", name: "Dr. Rohan Gupta", qualification: "BEMS", specialization: "Lifestyle Wellness Guidance", experience: "7+ years" },
+  { _id: "d4", name: "Dr. Priya Singh", qualification: "BEMS", specialization: "Family Wellness Support", experience: "6+ years" }
 ];
 
 // The homepage hero banner always uses these 4 slides with locally bundled

@@ -142,12 +142,20 @@ async function run() {
     console.log("• Doctors already exist — skipping (not modified).");
   } else {
     await Doctor.insertMany([
-      { name: "Dr. Anuj Verma", specialization: "Electropathy Specialist", experience: "10+ Years Experience", shortBio: "Sample record — edit from Admin Panel.", order: 1 },
+      { name: "Dr. Salil Goel", specialization: "Electropathy Specialist", experience: "10+ Years Experience", shortBio: "Sample record — edit from Admin Panel.", order: 1 },
       { name: "Dr. Meera Sharma", specialization: "Wellness Consultant", experience: "8+ Years Experience", shortBio: "Sample record — edit from Admin Panel.", order: 2 },
       { name: "Dr. Rohan Gupta", specialization: "Lifestyle Consultant", experience: "7+ Years Experience", shortBio: "Sample record — edit from Admin Panel.", order: 3 },
       { name: "Dr. Priya Singh", specialization: "Holistic Care Expert", experience: "9+ Years Experience", shortBio: "Sample record — edit from Admin Panel.", order: 4 }
     ]);
     console.log("✓ 4 sample doctors seeded (placeholders — edit from Admin Panel)");
+  }
+
+  const legacySampleDoctor = await Doctor.updateOne(
+    { name: "Dr. Anuj Verma", shortBio: "Sample record — edit from Admin Panel." },
+    { $set: { name: "Dr. Salil Goel" } }
+  );
+  if (legacySampleDoctor.modifiedCount) {
+    console.log("✓ Updated legacy sample doctor to Dr. Salil Goel");
   }
 
   if (productCount > 0) {
