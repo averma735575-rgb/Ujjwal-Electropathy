@@ -750,17 +750,41 @@ function Blogs() {
 
 function Appointment() {
   const [doctors, setDoctors] = useState([]);
+  const [doctorLoading, setDoctorLoading] = useState(true);
+  const [doctorError, setDoctorError] = useState("");
   const [services, setServices] = useState(sampleServices);
   const [form, setForm] = useState({ patientName: "", phone: "", email: "", age: "", gender: "", doctor: "", service: "", appointmentDate: "", appointmentTime: "", message: "" });
   const [status, setStatus] = useState({ type: "", msg: "" });
 
   useEffect(() => {
-    Promise.all([api.get("/doctors"), api.get("/services")])
-      .then(([doctorsRes, servicesRes]) => {
-        setDoctors(doctorsRes.data.data);
-        setServices(servicesRes.data.data);
+    let isMounted = true;
+
+    api.get("/doctors")
+      .then((response) => {
+        if (isMounted) {
+          setDoctors(Array.isArray(response.data.data) ? response.data.data : []);
+          setDoctorError("");
+        }
       })
-      .catch(() => {});
+      .catch((error) => {
+        console.error("Unable to load doctors for appointment form:", error);
+        if (isMounted) setDoctorError("Unable to load doctors. You can still submit without selecting one.");
+      })
+      .finally(() => {
+        if (isMounted) setDoctorLoading(false);
+      });
+
+    api.get("/services")
+      .then((response) => {
+        if (isMounted && Array.isArray(response.data.data)) setServices(response.data.data);
+      })
+      .catch((error) => {
+        console.error("Unable to load services for appointment form:", error);
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const submit = async (e) => {
@@ -789,7 +813,16 @@ function Appointment() {
           <Field label="Email" type="email" value={form.email} onChange={(value) => setForm({ ...form, email: value })} />
           <Field label="Age" type="number" value={form.age} onChange={(value) => setForm({ ...form, age: value })} />
           <Select label="Gender" value={form.gender} onChange={(value) => setForm({ ...form, gender: value })} options={[{ value: "Male", label: "Male" }, { value: "Female", label: "Female" }, { value: "Other", label: "Other" }]} />
-          <Select label="Doctor" value={form.doctor} onChange={(value) => setForm({ ...form, doctor: value })} options={doctors.map((doctor) => ({ value: doctor._id, label: doctor.name }))} />
+          <Select
+            label="Doctor"
+            value={form.doctor}
+            onChange={(value) => setForm({ ...form, doctor: value })}
+            options={doctors.map((doctor) => ({ value: doctor._id, label: doctor.name }))}
+            placeholder={doctorLoading ? "Loading doctors..." : doctors.length ? "Select Doctor" : "No doctors available"}
+          />
+          {doctorError
+            ? <div className="form-status error">{doctorError}</div>
+            : !doctorLoading && doctors.length === 0 && <div className="notice full">No doctors are currently listed. You can still submit an appointment request without selecting one.</div>}
           <Select label="Service" value={form.service} onChange={(value) => setForm({ ...form, service: value })} options={services.map((service) => ({ value: service._id, label: service.name }))} />
           <Field label="Preferred Date" type="date" value={form.appointmentDate} onChange={(value) => setForm({ ...form, appointmentDate: value })} required min={new Date().toISOString().split('T')[0]} />
           <Field label="Preferred Time" type="time" value={form.appointmentTime} onChange={(value) => setForm({ ...form, appointmentTime: value })} required />
@@ -868,12 +901,12 @@ function Field({ label, value, onChange, type = "text", required = false, min = 
   );
 }
 
-function Select({ label, value, onChange, options }) {
+function Select({ label, value, onChange, options, placeholder = `Select ${label}` }) {
   return (
     <label className="field">
       <span>{label}</span>
       <select value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">Select {label}</option>
+        <option value="">{placeholder}</option>
         {options.map((option) => {
           const item = typeof option === "string" ? { value: option, label: option } : option;
           return <option key={item.value} value={item.value}>{item.label}</option>;
