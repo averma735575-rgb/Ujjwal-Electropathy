@@ -77,6 +77,11 @@ VITE_API_URL=http://localhost:5000/api
 VITE_EMERGENCY_PHONE=+91XXXXXXXXXX
 ```
 
+For the Vercel deployment, set `VITE_API_URL` to
+`https://ujjwal-electropathy-web.onrender.com/api` in the project's
+Environment Variables and redeploy. Production builds use the deployed API
+URL by default and will not send requests to localhost.
+
 Never commit real `.env` files, JWT secrets, database credentials, or the
 admin password to source control — only the `.env.example` files are committed.
 
