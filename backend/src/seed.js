@@ -1,11 +1,13 @@
 import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import dotenv from "dotenv";
+import { configureMongoDns } from "./utils/configureMongoDns.js";
 import {
   Admin, HeroSlide, About, Category, Doctor, Service, Product, Settings
 } from "./models/index.js";
 
 dotenv.config();
+configureMongoDns();
 
 async function run() {
   await mongoose.connect(process.env.MONGO_URI);
